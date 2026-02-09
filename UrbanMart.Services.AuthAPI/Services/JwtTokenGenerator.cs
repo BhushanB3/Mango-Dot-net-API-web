@@ -34,10 +34,11 @@ namespace UrbanMart.Services.AuthAPI.Services
 
             var tokenDescriptor = new SecurityTokenDescriptor
             {
-                Subject = new ClaimsIdentity(claims),
+                Subject = new ClaimsIdentity(claims, "Bearer"),
                 Audience = _jwtOptions.Audience,
                 Issuer = _jwtOptions.Issuer,
-                Expires = DateTime.UtcNow.AddMinutes(3)
+                Expires = DateTime.UtcNow.AddMinutes(3),
+                SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256Signature)
             };
 
             var token = tokenHandler.CreateToken(tokenDescriptor);
