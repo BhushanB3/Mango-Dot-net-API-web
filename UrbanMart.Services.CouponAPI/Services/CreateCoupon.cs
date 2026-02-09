@@ -34,16 +34,24 @@ namespace UrbanMart.Services.CouponAPI.Services
             {
                 var checkExistingCoupon = await (from coupon in _db.Coupons
                                                  where coupon.Code == message.Code
-                                                 && !coupon.IsDeprecated
-                                                 select coupon).AnyAsync(cancellationToken);
+                                                 select coupon).FirstOrDefaultAsync(cancellationToken);
 
-                if (checkExistingCoupon)
+                if (checkExistingCoupon != null && !checkExistingCoupon.IsDeprecated)
                 {
-                    return new Result
+                    if (!checkExistingCoupon.IsDeprecated)
                     {
-                        StatusCode = HttpStatusCode.Conflict,
-                        Message = "Coupon already exists"
-                    };
+                        return new Result
+                        {
+                            StatusCode = HttpStatusCode.Conflict,
+                            Message = "Coupon already exists"
+                        };
+                    }
+                    else
+                    {
+                        checkExistingCoupon.IsDeprecated = false;
+                        checkExistingCoupon.ModifiedOn = DateTime.UtcNow;
+                    }
+                    
                 }
 
                 _db.Coupons.Add(new Coupon

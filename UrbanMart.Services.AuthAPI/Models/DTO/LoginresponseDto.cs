@@ -1,6 +1,6 @@
 ﻿namespace UrbanMart.Services.AuthAPI.Models.DTO
 {
-    public class LoginresponseDto
+    public class LoginResponseDto
     {
         public UserDto User { get; set; }
         public string Token { get; set; }

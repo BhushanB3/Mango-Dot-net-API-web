@@ -23,10 +23,10 @@ namespace UrbanMart.Services.AuthAPI.Services
             _roleManager = roleManager;
         }
 
-        public async Task<LoginresponseDto> Login(LoginRequestDto LoginDto)
+        public async Task<LoginResponseDto> Login(LoginRequestDto LoginDto)
         {
             var user =  await _db.ApplicationUsers.Where(
-                                        c => c.UserName.ToUpper() == LoginDto.UserName.ToUpper()).FirstOrDefaultAsync();
+                            c => c.UserName.ToUpper() == LoginDto.UserName.ToUpper()).FirstOrDefaultAsync();
 
             if(user != null)
             {
@@ -46,7 +46,7 @@ namespace UrbanMart.Services.AuthAPI.Services
                         IsDeprecated = user.IsDeprecated
                     };
 
-                    LoginresponseDto result = new()
+                    LoginResponseDto result = new()
                     {
                         User = userDto,
                         Token = token,
@@ -57,12 +57,12 @@ namespace UrbanMart.Services.AuthAPI.Services
                 }
                 else
                 {
-                    return new LoginresponseDto() { User = null, message = "Password not match"};
+                    return new LoginResponseDto() { User = null, message = "Password not match"};
                 }
             }
             else
             {
-                return new LoginresponseDto() { User = null, message="User not found"};
+                return new LoginResponseDto() { User = null, message="User not found"};
             }
         }
 

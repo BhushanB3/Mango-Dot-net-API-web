@@ -7,7 +7,7 @@ using UrbanMart.Services.CouponAPI.Data;
 
 namespace UrbanMart.Services.CouponAPI.Services
 {
-    public static class UpdateCoupon
+    public class UpdateCoupon
     {
         public class Request : IRequest<Result>
         {
@@ -28,12 +28,10 @@ namespace UrbanMart.Services.CouponAPI.Services
         public class Handler : IRequestHandler<Request, Result>
         {
             public readonly ApplicationDBContext _db;
-            public readonly IMapper _mapper;
 
-            public Handler(ApplicationDBContext db, IMapper mapper) 
+            public Handler(ApplicationDBContext db) 
             {
                 _db = db;
-                _mapper = mapper;
             }
             public async Task<Result> Handle(Request request, CancellationToken cancellationToken)
             {
